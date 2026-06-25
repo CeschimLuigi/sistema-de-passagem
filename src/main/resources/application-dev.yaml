@@ -1,0 +1,30 @@
+# ============================================================
+# PROFILE: dev  (ativado por spring.profiles.active=dev no application.yaml)
+# Banco H2 em memoria - zerado a cada restart, ideal para desenvolvimento.
+# ============================================================
+spring:
+  datasource:
+    # ${VAR:default} -> usa a variavel de ambiente se existir, senao o default.
+    url: ${DB_URL_DEV:jdbc:h2:mem:passagens;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    driver-class-name: org.h2.Driver
+    username: ${DB_USERNAME_DEV:sa}
+    password: ${DB_PASSWORD_DEV:sa}
+
+  jpa:
+    hibernate:
+      ddl-auto: update          # cria/atualiza o schema sozinho em dev
+    show-sql: true              # loga as queries no console
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  # Console web do H2: http://localhost:8080/h2-console
+  # No console use a JDBC URL: jdbc:h2:mem:passagens  (user: sa, sem senha)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+logging:
+  level:
+    com.example.sistema_de_passagem: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE   # mostra os parametros do SQL
