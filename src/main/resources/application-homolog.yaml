@@ -1,0 +1,23 @@
+# ============================================================
+# PROFILE: homolog (ativado por spring.profiles.active=homolog no application.yaml)
+# Banco H2 em memoria - zerado a cada restart, ideal para desenvolvimento.
+# ============================================================
+spring:
+  datasource:
+    # ${VAR:default} -> usa a variavel de ambiente se existir, senao o default.
+    url: ${DB_URL_HOMOLOG}
+    driver-class-name: org.Postgres.Driver
+    username: ${DB_USERNAME_HOMOLOG}
+    password: ${DB_PASSWORD_HOMOLOG}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate          # cria/atualiza o schema sozinho em dev
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false              # loga as queries no console
+
+logging:
+  level:
+    com.example.sistema_de_passagem: INFO
+
